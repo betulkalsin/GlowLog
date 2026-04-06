@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GlowLog Blog - Browse skincare, makeup, and product review articles.">
+  <title>Blog - GlowLog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">Glow<span>Log</span></a>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog.html" class="active">Blog</a></li>
+        <li><a href="/portfolio.html">Portfolio</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="blog-header">
+    <h1>The Blog</h1>
+    <p class="section-subtitle">Discover beauty tips, tutorials, and honest reviews</p>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="Skincare">Skincare</button>
+    <button class="filter-btn" data-category="Makeup">Makeup</button>
+    <button class="filter-btn" data-category="Product Review">Product Review</button>
+    <input type="text" class="search-input" id="search-input" placeholder="Search posts...">
+  </div>
+
+  <section class="section" id="blog-section">
+    <div class="cards-grid" id="blog-grid">
+      <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text short"></div></div>
+      <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text short"></div></div>
+      <div class="skeleton-card"><div class="skeleton skeleton-img"></div><div class="skeleton skeleton-text"></div><div class="skeleton skeleton-text short"></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 GlowLog. Made with love and a lot of moisturizer.</p>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/blog.js"></script>
+</body>
+</html>

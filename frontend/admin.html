@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GlowLog Admin Panel - Manage posts, portfolio, and messages.">
+  <title>Admin - GlowLog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">Glow<span>Log</span></a>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/portfolio.html">Portfolio</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/admin.html" class="active">Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="admin-page">
+    <h1>Admin Panel</h1>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="posts">Posts</button>
+      <button class="admin-tab" data-tab="portfolio">Portfolio</button>
+      <button class="admin-tab" data-tab="messages">Messages</button>
+    </div>
+
+    <!-- Posts Tab -->
+    <div class="tab-content active" id="tab-posts">
+      <div class="admin-form">
+        <h3 id="post-form-title">Add New Post</h3>
+        <form id="post-form">
+          <input type="hidden" id="post-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="post-title">Title</label>
+              <input type="text" id="post-title" required placeholder="Post title">
+            </div>
+            <div class="form-group">
+              <label for="post-category">Category</label>
+              <select id="post-category" style="width:100%;padding:12px 16px;border:2px solid #eee;border-radius:8px;font-family:var(--font-body);font-size:1rem;outline:none;background:var(--white);">
+                <option value="Skincare">Skincare</option>
+                <option value="Makeup">Makeup</option>
+                <option value="Product Review">Product Review</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="post-summary">Summary</label>
+            <input type="text" id="post-summary" placeholder="Brief summary">
+          </div>
+          <div class="form-group">
+            <label for="post-content">Content</label>
+            <textarea id="post-content" required placeholder="Full post content..." style="min-height:200px;width:100%;padding:12px 16px;border:2px solid #eee;border-radius:8px;font-family:var(--font-body);font-size:1rem;outline:none;resize:vertical;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="post-image">Image URL</label>
+            <input type="text" id="post-image" placeholder="https://...">
+          </div>
+          <button type="submit" class="submit-btn" id="post-submit-btn">Create Post</button>
+          <button type="button" class="submit-btn" id="post-cancel-btn" style="display:none;background:#999;margin-top:0.5rem;">Cancel Edit</button>
+        </form>
+      </div>
+      <ul class="admin-list" id="admin-posts-list"></ul>
+    </div>
+
+    <!-- Portfolio Tab -->
+    <div class="tab-content" id="tab-portfolio">
+      <div class="admin-form">
+        <h3>Add Portfolio Item</h3>
+        <form id="portfolio-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pf-title">Title</label>
+              <input type="text" id="pf-title" required placeholder="Item title">
+            </div>
+            <div class="form-group">
+              <label for="pf-tags">Tags (comma separated)</label>
+              <input type="text" id="pf-tags" placeholder="Bridal, Glam, Makeup">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pf-description">Description</label>
+            <textarea id="pf-description" placeholder="Description..." style="min-height:100px;width:100%;padding:12px 16px;border:2px solid #eee;border-radius:8px;font-family:var(--font-body);font-size:1rem;outline:none;resize:vertical;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-image">Image URL</label>
+            <input type="text" id="pf-image" placeholder="https://...">
+          </div>
+          <button type="submit" class="submit-btn">Add Item</button>
+        </form>
+      </div>
+      <ul class="admin-list" id="admin-portfolio-list"></ul>
+    </div>
+
+    <!-- Messages Tab -->
+    <div class="tab-content" id="tab-messages">
+      <table class="messages-table" id="messages-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="messages-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 GlowLog. Made with love and a lot of moisturizer.</p>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
